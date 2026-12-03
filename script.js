@@ -19,6 +19,12 @@ navLinks.addEventListener('click', event => {
   document.getElementById(link.hash.slice(1)).focus({ preventScroll: true });
 });
 
+navToggle.closest('nav').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+});
+
+window.matchMedia('(max-width: 700px)').addEventListener('change', () => setMenuOpen(false));
+
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
     setMenuOpen(false);
