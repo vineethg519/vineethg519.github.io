@@ -20,6 +20,21 @@ for(const width of [320,375,390,650,768,1024,1440]){
  const b=d.querySelector('#motion'),chart=d.querySelector('#chart'),src=chart.getAttribute('href')
  b.click();check(src!==chart.getAttribute('href'),'animation toggle')
  b.click();check(src===chart.getAttribute('href'),'animation restore')
+ const win=f.contentWindow
+ const behavior=()=>win.getComputedStyle(d.documentElement).scrollBehavior
+ const reduced=win.matchMedia('(prefers-reduced-motion: reduce)').matches
+ check(behavior()===(reduced?'auto':'smooth'),'initial scroll preference')
+ if(!reduced)b.click()
+ check(behavior()==='auto','paused navigation')
+ for(const [selector,id] of [['nav a[href="#portfolio"]','portfolio'],['nav a[href="#contact"]','contact'],['footer a','top'],['.hero a[href="#contact"]','contact'],['.brand','top']]){
+   const link=d.querySelector(selector)
+   check(link.hash==='#'+id,'navigation target '+id)
+   link.click()
+   const rect=d.getElementById(id).getBoundingClientRect()
+   check(rect.top>=-1 && rect.top<win.innerHeight && (id!=='top'||win.scrollY===0),'destination '+id)
+ }
+ if(!reduced)b.click()
+ check(behavior()===(reduced?'auto':'smooth'),'restored scrolling')
  results.textContent+=width+' PASS\n'
  }catch(e){results.textContent+=width+' FAIL '+e+'\n'}
  }
