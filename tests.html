@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Portfolio browser tests</title><h1>Layout and interaction tests</h1><pre id="results"></pre>
+<script>
+for(const width of [320,375,390,650,768,1024,1440]){
+ const f=document.createElement('iframe')
+ f.width=width; f.height=800
+ f.onload=()=>{
+ try{
+ const d=f.contentDocument
+ const check=(ok,name)=>{if(!ok)throw Error(name)}
+ check(d.documentElement.scrollWidth<=width,'horizontal overflow')
+ check(d.querySelectorAll('article svg').length===9,'project illustrations')
+ check(d.images[0].naturalWidth>0,'portrait')
+ for(const a of d.links) check(a.hash?d.getElementById(a.hash.slice(1)):a.protocol==='https:','link '+a.href)
+ const form=d.forms[0]
+ check(!form.checkValidity(),'required fields')
+ form.elements.name.value='Test';form.elements.message.value='Hello';form.elements.email.value='invalid'
+ check(!form.checkValidity(),'invalid email')
+ form.elements.email.value='test@example.org'
+ check(form.checkValidity() && form.method==='post' && form.action==='https://formspree.io/mnqgverj','valid form')
+ const b=d.querySelector('#motion'),chart=d.querySelector('#chart'),src=chart.getAttribute('href')
+ b.click();check(src!==chart.getAttribute('href'),'animation toggle')
+ b.click();check(src===chart.getAttribute('href'),'animation restore')
+ results.textContent+=width+' PASS\n'
+ }catch(e){results.textContent+=width+' FAIL '+e+'\n'}
+ }
+ f.src='index.html';document.body.append(f)
+}
+</script>
