@@ -1,0 +1,19 @@
+name: Portfolio browser checks
+on:
+  push:
+    paths: ['index.html', 'tests.html']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check seven viewport widths
+        run: |
+          python3 -m http.server 8888 --bind 127.0.0.1 &
+          curl --retry 5 --retry-connrefused -sSf http://127.0.0.1:8888/tests.html >/dev/null
+          google-chrome --headless --disable-gpu --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8888/tests.html > /tmp/result.html
+          grep -E '[0-9] (PASS|FAIL)' /tmp/result.html
+          test "$(grep -cE '[0-9] PASS' /tmp/result.html)" = 7
