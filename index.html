@@ -1,6 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vineeth Gajula | Full-stack engineer</title>
 <style>
+html{scroll-behavior:smooth}
+html.paused{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#portfolio,#contact{scroll-margin-top:16px}
 *{box-sizing:border-box}body{margin:auto;padding:0 5%;max-width:1310px;color:#14213b;background:#fafaf7;font:16px/1.55 system-ui}
 nav,footer,.hero,.heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
 nav,footer{padding:24px 0;border-bottom:1px solid #dddeda}
@@ -68,11 +72,11 @@ const motion=document.querySelector('#motion'), chart=document.querySelector('#c
 const frame='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA8CAIAAABuCSZCAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAoKADAAQAAAABAAAAPAAAAACzGtOYAAAEd0lEQVR4Ae2bMa4UMQyGeYiOA7wGQU8H3IAL0FBxBBokJMQZENKTaOjpaTgIQjT0IBpqRI9XXv3PchKPM8lMJuCnFfI4ju3832Rmd2e5ePj42Y34+3cVuEVL+/nj+7oF3rl7L+Y6pRul1U1nfxE2qQIBeFJw3rYDsFepSeMC8KTgvG0HYK9Sk8YF4EnBedsOwF6lJo0LwJOC87YdgL1KTRoXgCcF52379FVl/M2lwK+X97nhy6tvi53HDl6U6EABhBZ0qS1pl7oMwCVlDufP4sw6ZesX8bhQynFY+/PT2+jt0cc/bMMJD2JgnADHIz/IYRujHvlhm6Y3XWOI1xKXaJvp+FEbIZAjTHUcgJUgBzokZsAGkGl/GEIwYsgTgKHGUQzmKmkZt1huOsuYM8Tn4ANxzbZC8Ojenx2STgpjovLMoIAALFUaYyskaAL7Eh7bAGOEkScAQ40xRkq3lqvsWzLmPAFY6jPSbuEq+1Z5ArAUZ2+bt69C0reJeBfdV8+KbDvQpW4CcAWSGUMDcCs12ojpG6XFpPtsX2ojAC+yKAZItCsYb3rrRdMBGFLUGSnR1FPK6I8sZfD743GhX6vrSDynIxd/jwjP4teKHLkYdl2szTp9TIrHhU4N+XEh9p+8xl5enX9fQfykH5nFo8bTD26qNBdzkc9rxCXaq5SKSynCgzNATaFDHkJkGtDd0/+Ljrdf3qPLVw+ew97a4LpbV7QJETmDLiuwJ12q2HkHS7qUXR1uxJiqoBCMLWrx7dMmxKNZzFnnFn3KnJ0By9Rsb6o4lUjzp560qxUef9osY8/JsaKrxSk9L9EsgbxIsof+lc7FnvwBUnQusVFFFLK3r+p8yJZVPXTbwSyBAqkOVe1eh1QFhWAASWMVyoNU/s822fMg62xsb3F6H8CQIK3HihsB6RSnh3OCKGalHgz5DUrOL0ypTatw+k8OVOxi9AHMrZQkYH9fxiW6spN1FRVXmbBWcWKMV+3cXvEd7sG21r0alXlefHotD7M2nVW1gLPxpbM2W/SAztYd7KS7YhNT5lRx6fRIn2YoMVCRlJxfpfhZ/As7mJddktKzkyAEJVEiYkgaKkYdIrLUEgLIcFakSFnFk1lWObidBywXLNcvF48Y6VxcLc0y4pHTzvPuyRs7QI7aFSkSRY3GZMK57IsPv79Sx1gbVutcBiY64zk/zUq/QFelOXPWmc41qqMix6i5yO9ZiJprFE2HRs09A04bYg/vldKluGoncUKkknPhpBjpL3VV5efk2bSomx2tqnLY4Dzg0umM853Wk92FnnXKJCq+VFeF1e4GuYkxF204i1IPmKv68RyOmnv+76MrVtuyYJST0mwqdLYiVfcXbVnvwLnnN1lV65RU1tlUTiq+c3X0PKouGtjByL+L3qEw3faqftXQ2JI6pSjb/0CXljkMcCOwFdOZaMu9cEXR4VNav8kavoBowFYgANv6TD8agKdHaC8gANv6TD8agKdHaC8gANv6TD8agKdHaC8gANv6TD8agKdHaC/gL/HYD0gS8SArAAAAAElFTkSuQmCC';
 const preference=matchMedia('(prefers-reduced-motion: reduce)');
 function pause(on){
- document.body.classList.toggle('paused',on);
+ document.documentElement.classList.toggle('paused',on);
  chart.setAttribute('href',on?frame:src);
  motion.textContent=on?'Play animations':'Pause animations';
 }
-motion.onclick=()=>pause(!document.body.classList.contains('paused'));
+motion.onclick=()=>pause(!document.documentElement.classList.contains('paused'));
 pause(preference.matches);
 preference.addEventListener?.('change',event=>pause(event.matches));
 </script></body></html>
