@@ -8,7 +8,11 @@ for(const width of [320,375,390,650,768,1024,1440]){
  const d=f.contentDocument
  const check=(ok,name)=>{if(!ok)throw Error(name)}
  check(d.documentElement.scrollWidth<=width,'horizontal overflow')
- check(d.querySelectorAll('article svg').length===9,'project illustrations')
+ check(d.querySelectorAll('#portfolio article svg').length===10,'project illustrations')
+ check(d.querySelector('#portfolio .grid > article:first-child')?.id==='agentmeter-project','AgentMeter first')
+ const agent=d.querySelector('#agentmeter-project')
+ check(agent.querySelector('h3').textContent==='AgentMeter AI','AgentMeter title')
+ check(agent.querySelector('a').href==='https://github.com/vineethg519/agentmeter-ai','AgentMeter repository link')
  check(d.images[0].naturalWidth>0,'portrait')
  for(const a of d.links) check(a.hash?d.getElementById(a.hash.slice(1)):a.protocol==='https:','link '+a.href)
  const form=d.forms[0]
@@ -19,6 +23,7 @@ for(const width of [320,375,390,650,768,1024,1440]){
  check(form.checkValidity() && form.method==='post' && form.action==='https://formspree.io/mnqgverj','valid form')
  const b=d.querySelector('#motion'),chart=d.querySelector('#chart'),src=chart.getAttribute('href')
  b.click();check(src!==chart.getAttribute('href'),'animation toggle')
+ check(f.contentWindow.getComputedStyle(agent.querySelector('.am-flow')).animationPlayState===(d.documentElement.classList.contains('paused')?'paused':'running'),'AgentMeter motion toggle')
  b.click();check(src===chart.getAttribute('href'),'animation restore')
  const win=f.contentWindow
  const behavior=()=>win.getComputedStyle(d.documentElement).scrollBehavior
