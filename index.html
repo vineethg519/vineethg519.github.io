@@ -100,4 +100,7 @@ function pause(on){
 motion.onclick=()=>pause(!document.documentElement.classList.contains('paused'));
 pause(preference.matches);
 preference.addEventListener?.('change',event=>pause(event.matches));
-</script></body></html>
+</script>
+<script defer src="analytics-config.js"></script>
+<script defer src="analytics.js"></script>
+</body></html>
